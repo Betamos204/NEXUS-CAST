@@ -1,0 +1,16 @@
+NEXUS CAST — GitHub setup
+GitHub username supplied by user: betamos204
+
+1. Create a NEW public repository named NEXUS-CAST (or use an existing empty repository).
+2. Extract this ZIP.
+3. Open PowerShell in the extracted NEXUS-CAST-0.1 folder.
+4. Run:
+   git init
+   git add .
+   git commit -m "NEXUS CAST 0.3 iPad companion scaffold"
+   git branch -M main
+   git remote add origin https://github.com/betamos204/NEXUS-CAST.git
+   git push -u origin main
+
+If the repository already exists, confirm it is empty before pushing. Do not add certificate files or passwords.
+After pushing, open GitHub > Actions > NEXUS CAST iPad Build > Run workflow.
