@@ -1,0 +1,39 @@
+name: NexusCastCompanion
+options:
+  bundleIdPrefix: com.betamos204.nexuscast
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  NexusCastCompanion:
+    type: application
+    platform: iOS
+    sources:
+      - path: NexusCastCompanion
+    dependencies:
+      - target: NexusCastBroadcastExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.betamos204.nexuscast.companion
+        INFOPLIST_KEY_CFBundleDisplayName: NEXUS CAST
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: NO
+  NexusCastBroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NexusCastBroadcastExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.betamos204.nexuscast.companion.broadcast
+        INFOPLIST_KEY_CFBundleDisplayName: NEXUS CAST Broadcast
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+        INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).SampleHandler"
+        SKIP_INSTALL: YES
+        CODE_SIGNING_ALLOWED: NO
